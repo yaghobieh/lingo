@@ -1,0 +1,15 @@
+{
+  "folders": [
+    { "path": ".", "name": "lingo" },
+    { "path": "../lingo-portal", "name": "lingo-portal" },
+    { "path": "../bear", "name": "bear" },
+    { "path": "../Harbor", "name": "Harbor" },
+    { "path": "../compass", "name": "compass" },
+    { "path": "../forgestack", "name": "forgestack" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  }
+}
