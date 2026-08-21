@@ -1,6 +1,6 @@
 import type { LocaleInfo, LingoConfig } from '../types';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.2';
 
 export const SOURCE_LOCAL = 'local' as const;
 export const SOURCE_REMOTE = 'remote' as const;

@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+---
+# Lingo Project Structure
+
+## Library (src/)
+
+- `src/core/` — `createLingo`
+- `src/constants/` — catalog, version, defaults
+- `src/types/` — public types
+- `src/utils/` — resolve, interpolate, plurals, format
+- `src/lingo-react/` — provider, hooks, `<T>`
+
+## Labels
+
+Use `library` vs `portal` on Jira for every task.
+
+Hub docs live in ForgeStack `/lingo`. Do not add companion-portal product cards on the hub.
+
+Every folder has an `index.ts` barrel export when it is a folder of modules.

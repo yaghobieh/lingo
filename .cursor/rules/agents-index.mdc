@@ -1,0 +1,14 @@
+---
+alwaysApply: true
+---
+# Lingo Agents Index
+
+| Agent / skill | When |
+|---|---|
+| **lingo-api-workflow** | Adding core or React API |
+| **lingo-code-quality** | Review — types/const split, no magic values |
+| **lingo-release-workflow** | Version bump, CHANGELOG, build, publish |
+
+Version policy: patches `1.0.0`–`1.0.9`, then minor `1.1.0`.
+
+Default git branch is `main`. Ticket branches PR into `release/{version}`.

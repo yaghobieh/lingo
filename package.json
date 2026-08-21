@@ -1,6 +1,6 @@
 {
   "name": "@forgedevstack/lingo",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Translation and localization library for ForgeStack. Manage languages, keys, and AI-powered translations.",
   "type": "module",
   "main": "./dist/index.cjs",

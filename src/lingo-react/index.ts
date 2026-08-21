@@ -10,6 +10,7 @@ import {
   createElement,
 } from 'react';
 import type { LingoInstance, Locale, TranslateVars, Direction, LocaleInfo } from '../types';
+import { formatCurrency, formatDate, formatNumber } from '../utils/format.utils';
 
 interface LingoContextValue {
   t: (key: string, vars?: TranslateVars) => string;
@@ -103,6 +104,19 @@ export function useLocale(): { locale: Locale; setLocale: (l: Locale) => Promise
 export function useDirection(): Direction {
   const { direction } = useLingo();
   return direction;
+}
+
+export function useLingoFormat() {
+  const { locale } = useLingo();
+  return {
+    locale,
+    formatDate: (value: Date | number | string, options?: Intl.DateTimeFormatOptions) =>
+      formatDate(locale, value, options),
+    formatNumber: (value: number, options?: Intl.NumberFormatOptions) =>
+      formatNumber(locale, value, options),
+    formatCurrency: (value: number, currency: string, options?: Intl.NumberFormatOptions) =>
+      formatCurrency(locale, value, currency, options),
+  };
 }
 
 
