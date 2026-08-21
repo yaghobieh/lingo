@@ -48,12 +48,15 @@ export {
   dedupeStutterNamespaceInFlatKeys,
 } from './utils';
 
+export { formatDate, formatNumber, formatCurrency } from './utils/format.utils';
+
 export {
   LingoProvider,
   useLingo,
   useTranslate,
   useLocale,
   useDirection,
+  useLingoFormat,
   T,
   Lingo,
   LocaleSwitcher,

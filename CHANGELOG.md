@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2 — 2026-08-21
+
+### Added
+- `formatDate`, `formatNumber`, and `formatCurrency` on the Lingo instance and as standalone utils.
+- React `useLingoFormat()` hook bound to the active locale.
+- Cursor skills and rules under `.cursor/`.
+
+## 1.0.1
+
+Remote source, hybrid overlays, and missing-key fallback.
+
 ## 1.0.0
 
 Initial release.

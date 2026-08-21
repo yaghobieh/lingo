@@ -1,0 +1,23 @@
+---
+description: Git branches from Jira — feature/BOARD-n or bug/BOARD-n
+alwaysApply: true
+---
+# Git ↔ Jira branches
+
+When you pick a Jira issue, the branch prefix follows the issue type and the **board key**.
+
+| Jira type | Prefix |
+|---|---|
+| Bug | `bug/` |
+| Feature, Story, Task, Epic | `feature/` |
+
+Pattern: `{prefix}{PROJECT}-{n}`
+
+Examples:
+
+- FORGE Feature FORGE-97 → `feature/FORGE-97`
+- FORGE Feature FORGE-98 → `feature/FORGE-98`
+
+`PROJECT` is the Jira project key (`FORGE`, `INK`, `CMS`, `CTX`). Do not use Linear auto slugs.
+
+Lingo default branch is `main`. Ticket branches PR into `release/{version}` (e.g. `release/1.0.2`).

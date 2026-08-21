@@ -34,6 +34,7 @@ import {
   warnLocalOverridesRemote,
   dedupeStutterNamespaceInFlatKeys,
 } from '../utils';
+import { formatCurrency, formatDate, formatNumber } from '../utils/format.utils';
 
 function cloneBundle(bundle: Record<Locale, TranslationMap>): TranslationBundle {
   return JSON.parse(JSON.stringify(bundle)) as TranslationBundle;
@@ -397,5 +398,8 @@ export function createLingo(userConfig: LingoConfig): LingoInstance {
     getTranslations,
     addTranslations,
     refreshRemote,
+    formatDate: (value, options) => formatDate(state.locale, value, options),
+    formatNumber: (value, options) => formatNumber(state.locale, value, options),
+    formatCurrency: (value, currency, options) => formatCurrency(state.locale, value, currency, options),
   };
 }

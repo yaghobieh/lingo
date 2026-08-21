@@ -148,6 +148,9 @@ export interface LingoInstance {
   addTranslations: (locale: Locale, translations: TranslationMap) => void;
   /** Refetch remote (and re-apply hybrid local overlay). Dedupes concurrent fetches per locale. */
   refreshRemote: (options?: { locale?: Locale; force?: boolean }) => Promise<void>;
+  formatDate: (value: Date | number | string, options?: Intl.DateTimeFormatOptions) => string;
+  formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
+  formatCurrency: (value: number, currency: string, options?: Intl.NumberFormatOptions) => string;
 }
 
 /** Listener callback for state changes */

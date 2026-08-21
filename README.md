@@ -99,9 +99,9 @@ function MyPage() {
 }
 ```
 
-### Remote translations (Lingo Portal)
+### Remote translations
 
-Configure Lingo to load translations from the Portal API (e.g. after creating a project and copying the API URL from the Export page):
+Load bundles from an HTTP endpoint (project id + locale):
 
 ```typescript
 import { createLingo } from '@forgedevstack/lingo';
@@ -154,15 +154,17 @@ Creates a Lingo instance.
 | `direction` | `'ltr'` or `'rtl'` for the current locale |
 | `getLocaleInfo(locale)` | Get locale metadata (name, nativeName, flag, direction) |
 | `isLoading` | `true` while fetching remote translations |
-| `subscribe(listener)` | Listen for state changes; returns unsubscribe fn |
-| `addTranslations(locale, map)` | Add or merge translations at runtime |
+| `refreshRemote(options?)` | Refetch remote bundles |
+| `formatDate(value, options?)` | `Intl.DateTimeFormat` with the active locale |
+| `formatNumber(value, options?)` | `Intl.NumberFormat` with the active locale |
+| `formatCurrency(value, currency, options?)` | Currency via `Intl.NumberFormat` |
 
 ### React exports
 
 | Export | Description |
 |--------|-------------|
 | `<LingoProvider instance={lingo}>` | Wraps app with Lingo context; sets `dir` and `lang` |
-| `useLingo()` | Returns `{ t, locale, setLocale, locales, direction, isLoading, getLocaleInfo }` |
+| `useLingoFormat()` | `{ formatDate, formatNumber, formatCurrency, locale }` |
 | `<T k="key" vars={{}} />` | Inline translation component |
 | `<Lingo k="key" vars={{}} />` | Same as `<T>`, with optional `className` and `style` |
 | `<LocaleSwitcher />` | Simple `<select>` dropdown for switching locales |
@@ -220,6 +222,9 @@ import {
   flattenTranslations,
   unflattenTranslations,
   mergeTranslations,
+  formatDate,
+  formatNumber,
+  formatCurrency,
   getDirection,
 } from '@forgedevstack/lingo';
 ```
@@ -229,6 +234,9 @@ import {
 | `flattenTranslations(map)` | Nested object → flat dot-separated keys |
 | `unflattenTranslations(flat)` | Flat key-value → nested map |
 | `mergeTranslations(a, b)` | Deep merge (b overrides a) |
+| `formatDate(locale, value, options?)` | Date with `Intl.DateTimeFormat` |
+| `formatNumber(locale, value, options?)` | Number with `Intl.NumberFormat` |
+| `formatCurrency(locale, value, currency, options?)` | Currency with `Intl.NumberFormat` |
 | `getDirection(locale)` | Returns `'ltr'` or `'rtl'` |
 
 ---
@@ -254,4 +262,4 @@ import { LOCALE_CATALOG } from '@forgedevstack/lingo';
 
 ## Version
 
-1.0.0
+1.0.2
